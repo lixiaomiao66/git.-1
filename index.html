@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>荒野求生 · Wild</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game3d"></canvas>
+<canvas id="game2d"></canvas>
+<canvas id="minimap"></canvas>
+
+<!-- 顶部：天数 / 时钟 / 目标 -->
+<div class="topbar">
+  <div class="pill day-pill">
+    <span class="day-num" id="dayNum">1</span>
+    <span class="day-unit">/ 100 天</span>
+  </div>
+  <div class="pill clock-pill">
+    <span class="dot" id="phaseDot"></span>
+    <span id="clockText">08:00</span>
+    <span class="sep">·</span>
+    <span id="phaseText" class="dim">白天</span>
+  </div>
+  <div class="pill goal-pill">
+    <span class="dim">救援</span>
+    <b id="goalText">100 天后</b>
+  </div>
+  <button class="pill save-pill" id="saveBtn" title="保存进度（F）">
+    <span class="save-ico">💾</span>
+    <span class="save-txt">已保存</span>
+  </button>
+</div>
+
+<!-- 生命状态条 -->
+<div class="vitals" id="vitals"></div>
+
+<!-- 背包 -->
+<div class="bag" id="bag"></div>
+
+<!-- 交互提示 -->
+<div class="prompt" id="prompt"></div>
+
+<!-- 制作栏 -->
+<div class="craftbar-wrap">
+  <div class="craft-label">制 作 · 点击图标</div>
+  <div class="craftbar" id="craftbar"></div>
+</div>
+
+<!-- 提示气泡 -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- 睡觉遮罩 -->
+<div class="sleep-mask" id="sleepMask">
+  <div class="sleep-inner">
+    <div class="zzz"><span>Z</span><span>z</span><span>z</span></div>
+    <p>你躺在木床上睡着了</p>
+    <span class="dim">按任意键醒来</span>
+  </div>
+</div>
+
+<!-- 覆盖层 -->
+<div class="overlay" id="overlay">
+  <div class="panel">
+    <div class="title-wrap">
+      <h1>荒野求生</h1>
+      <p class="sub">你醒在一片陌生的林子里。活过 <b>100 天</b>，等救援到来。</p>
+    </div>
+    <div class="keys">
+      <div class="key-row"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>移动</span></div>
+      <div class="key-row"><kbd>Shift</kbd><span>奔跑（耗体力）</span></div>
+      <div class="key-row"><kbd>E</kbd><span>采集 / 喝水 / 抓兔子 / 睡觉</span></div>
+      <div class="key-row"><kbd>空格</kbd><span>挥击（防狼）</span></div>
+      <div class="key-row"><kbd>Q</kbd><span>喝水壶里的水</span></div>
+      <div class="key-row"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><span>吃浆果 / 熟肉 / 生肉（也可直接点背包）</span></div>
+      <div class="key-row"><kbd>G</kbd><span>把木材放到地上</span></div>
+      <div class="key-row"><kbd>F</kbd><span>保存进度（也会自动存档）</span></div>
+      <div class="key-row"><kbd>Esc</kbd><span>暂停</span></div>
+    </div>
+    <p class="hint">砍树采石 → 造石斧提速 → 生火取暖 → 天黑前搭好床和木屋</p>
+    <p class="hint dim-tip">滚轮缩放视角 · 按住右键拖动可旋转</p>
+    <p class="hint dim-tip">100 天很长：进度会自动存在本机浏览器里，随时回来继续</p>
+    <div id="continueWrap"></div>
+    <button class="btn" id="startBtn">开始求生</button>
+  </div>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="scene3d.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
